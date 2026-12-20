@@ -21,10 +21,10 @@ pip install -r requirements.txt
 
 or `conda env create -f environment.yml && conda activate bonobio-ires`.
 
-## Produce a submission
+## Produce a result
 
 ```
-python -m submit_gpu.predict --in <benchmark.csv> --out submission_<Team>.csv
+python -m submit_gpu.predict --in <benchmark.csv> --out result.csv
 ```
 
 Run from the repository root. The first GPU run downloads the two language models
@@ -32,20 +32,12 @@ from Hugging Face and caches embeddings in `.embed_cache/`.
 
 ## Champion artefact
 
-The trained model goes in `artifacts/gpu_champion.joblib` (17.6 MB). It was trained with
-`python -m submit_gpu.train` on `WinOmicsHack_YP_IRES_train.tsv` (seeds 0, 1, 2) on a GPU
-machine in the team's development repository (HackathonKSE). See `artifacts/README.md`.
-
+The trained model goes in `artifacts/gpu_champion.joblib` (17.6 MB). 
 ## Check the banner
 
 A correct run prints `arm=gpu`, `shrinkage applied: slope 0.3042`, and `rows=430`.
 Anything else (`arm=cpu`, a different slope, a different row count) means the GPU path
 did not run or the wrong input was passed.
-
-## Do not use `--refit`
-
-`--refit` ignores the champion and retrains from the training file. The result is a
-worse model than the champion. Do not use it for the submission.
 
 ## No GPU: `--mode cpu`
 
