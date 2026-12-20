@@ -1,0 +1,13 @@
+# Pinned to environment.yml (Python 3.12). Install torch first for your platform
+# (CUDA wheel index on NVIDIA Linux), then: pip install -r requirements.txt
+numpy==2.5.5
+scipy==1.18.1
+scikit-learn==1.10.0
+pandas==3.1.2
+lightgbm==4.7.0
+xgboost==3.4.1
+joblib==1.6.0
+# GPU arm only (pretrained RNA language models RiNALMo-giga 650M + RNA-FM)
+torch>=2.5.0
+transformers==5.27.1
+multimolecule==0.2.3
